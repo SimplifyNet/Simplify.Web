@@ -9,6 +9,12 @@
   the attribute on a global controller could expose its response to anonymous
   requests.
 
+### Dependencies
+
+- Microsoft.Extensions.Configuration.Binder bump to 10.0.16
+- Microsoft.Extensions.Configuration.Json bump to 10.0.16
+- Microsoft.AspNetCore.Http.Extensions bump to 2.3.15 for .NET Standard 2.0, .NET Standard 2.1, .NET Framework 4.8 targets
+
 ## [5.8.0] - 2026-09-23
 
 ### Added
