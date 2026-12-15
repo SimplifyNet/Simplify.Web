@@ -1,5 +1,8 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using NUnit.Framework;
+using Simplify.Web;
+using Simplify.Web.Attributes;
 using Simplify.Web.Controllers.Meta;
 using Simplify.Web.Controllers.V2.Metadata;
 using Simplify.Web.Http;
@@ -58,6 +61,23 @@ public class Controller2MetadataFactoryTests
 		Assert.That(metaData.InvokeMethodParameters["boolarrayparam"], Is.EqualTo(typeof(bool[])));
 		Assert.That(metaData.InvokeMethodParameters["decimalparam"], Is.EqualTo(typeof(decimal)));
 		// ReSharper restore StringLiteralTypo
+	}
+
+	[Test]
+	public void Create_AuthorizedGlobalController_ThrowsInvalidOperationException()
+	{
+		var factory = new Controller2MetadataFactory();
+
+		var exception = Assert.Throws<InvalidOperationException>(
+			() => factory.Create(typeof(AuthorizedGlobalController)));
+
+		Assert.That(exception!.Message, Does.Contain(nameof(AuthorizeAttribute)));
+	}
+
+	[Authorize]
+	private class AuthorizedGlobalController : Controller2
+	{
+		public ControllerResponse Invoke() => throw new NotImplementedException();
 	}
 
 	private static void AssertExecParameters(IControllerMetadata metaData)

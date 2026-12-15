@@ -95,22 +95,28 @@ public abstract class ControllerMetadata(Type controllerType) : IControllerMetad
 				: null;
 	}
 
-	private static ControllerSecurity? BuildControllerSecurity(ICustomAttributeProvider controllerType)
+	private static ControllerSecurity? BuildControllerSecurity(Type controllerType)
 	{
-		var isAuthorizationRequired = false;
-		IEnumerable<string>? requiredUserRoles = null;
-
 		var attributes = controllerType.GetCustomAttributes(typeof(AuthorizeAttribute), true);
 
-		if (attributes.Length > 0)
-		{
-			isAuthorizationRequired = true;
-			requiredUserRoles = ((AuthorizeAttribute)attributes[0]).RequiredUserRoles;
-		}
+		if (attributes.Length == 0)
+			return null;
 
-		return isAuthorizationRequired
-			? new ControllerSecurity(true, requiredUserRoles)
-			: null;
+		if (!HasControllerRoute(controllerType))
+			throw new InvalidOperationException(
+				$"Controller '{controllerType.FullName}' has [{nameof(AuthorizeAttribute)}] but no route attribute. " +
+				"Authorization is only supported for routed controllers.");
+
+		return new ControllerSecurity(true, ((AuthorizeAttribute)attributes[0]).RequiredUserRoles);
+	}
+
+	private static bool HasControllerRoute(Type controllerType)
+	{
+		foreach (var routeAttribute in Relations.HttpMethodToHttpMethodAttributeRelation.Values)
+			if (controllerType.GetCustomAttributes(routeAttribute, false).Length > 0)
+				return true;
+
+		return false;
 	}
 
 	private IDictionary<HttpMethod, IControllerRoute> BuildControllerRouteInfo(ICustomAttributeProvider controllerType)

@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.8.1] - 2026-12-15
+
+### Security
+
+- Reject controllers with `[Authorize]` but no route attribute during metadata
+  creation. Authorization is only enforced for routed controllers, so allowing
+  the attribute on a global controller could expose its response to anonymous
+  requests.
+
 ## [5.8.0] - 2026-09-23
 
 ### Added
