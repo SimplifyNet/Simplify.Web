@@ -14,8 +14,8 @@
 		<ProjectReference Include="..\Simplify.Web\Simplify.Web.csproj" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.7.*" />
-		<PackageReference Include="NUnit" Version="4.6.*" />
-		<PackageReference Include="NUnit3TestAdapter" Version="6.2.*" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.*" />
+		<PackageReference Include="NUnit" Version="5.0.*" />
+		<PackageReference Include="NUnit3TestAdapter" Version="6.4.*" />
 	</ItemGroup>
 </Project>
