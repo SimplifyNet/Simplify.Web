@@ -24,7 +24,7 @@ export class AppComponent implements OnInit {
   }
 
   getForecasts() {
-    this.http.get<WeatherForecast[]>('/api/v1/weather-forecasts').subscribe({
+    this.http.get<WeatherForecast[]>('http://localhost:5000/api/v1/weather-forecasts').subscribe({
       next: (result) => {
         this.forecasts = result;
         this.cdr.detectChanges();

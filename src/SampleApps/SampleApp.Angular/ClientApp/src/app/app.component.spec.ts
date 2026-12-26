@@ -36,7 +36,7 @@ describe('AppComponent', () => {
 
     component.ngOnInit();
 
-    const req = httpMock.expectOne('/api/v1/weather-forecasts');
+    const req = httpMock.expectOne('http://localhost:5000/api/v1/weather-forecasts');
     expect(req.request.method).toEqual('GET');
     req.flush(mockForecasts);
 
